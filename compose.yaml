@@ -71,6 +71,7 @@ services:
       LLM_MODEL: ${LLM_MODEL:-qwen3:0.6b}
       LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-120}
       # Override these in a local .env file; never commit real values.
+      DEPLOYMENT_MODE: ${DEPLOYMENT_MODE:-development}
       TENANT_A_API_KEY: ${TENANT_A_API_KEY:-dev-a-change-me-0000000000}
       TENANT_B_API_KEY: ${TENANT_B_API_KEY:-dev-b-change-me-1111111111}
       DB_PATH: /data/aegisrag.sqlite3
@@ -104,6 +105,7 @@ services:
       LLM_BASE_URL: http://host.docker.internal:11434
       LLM_MODEL: ${LLM_MODEL:-qwen3:0.6b}
       LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-120}
+      DEPLOYMENT_MODE: ${DEPLOYMENT_MODE:-development}
       TENANT_A_API_KEY: ${TENANT_A_API_KEY:-dev-a-change-me-0000000000}
       TENANT_B_API_KEY: ${TENANT_B_API_KEY:-dev-b-change-me-1111111111}
       DB_PATH: /data/aegisrag.sqlite3

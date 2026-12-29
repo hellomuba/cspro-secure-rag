@@ -99,6 +99,7 @@ def _isolate_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     machine running the suite would silently change what is under test.
     """
     for name in (
+        "DEPLOYMENT_MODE",
         "LLM_PROVIDER",
         "LLM_BASE_URL",
         "LLM_MODEL",

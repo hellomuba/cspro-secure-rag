@@ -14,7 +14,7 @@ import hashlib
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 LLMProviderName = Literal["ollama", "openai"]
@@ -34,6 +34,8 @@ class Settings(BaseSettings):
         extra="ignore",
         frozen=True,
     )
+
+    deployment_mode: Literal["development", "production"] = "development"
 
     # --- Tenant credentials -------------------------------------------------
     # Development defaults only. They are deliberately obvious placeholders so
@@ -74,6 +76,17 @@ class Settings(BaseSettings):
         if not value.strip():
             raise ValueError("tenant API keys must not be empty")
         return value
+
+    @model_validator(mode="after")
+    def _validate_tenant_credentials(self) -> Settings:
+        # A duplicate hash would silently overwrite one tenant in the key map.
+        if self.tenant_a_api_key == self.tenant_b_api_key:
+            raise ValueError("Tenant API keys must be distinct")
+        if self.deployment_mode == "production":
+            for key in (self.tenant_a_api_key, self.tenant_b_api_key):
+                if len(key) < 32 or key.lower().startswith(("dev-", "test-", "change-me")):
+                    raise ValueError("Production tenant keys must be unique, non-placeholder secrets of at least 32 characters")
+        return self
 
     # --- Derived ------------------------------------------------------------
     @property
