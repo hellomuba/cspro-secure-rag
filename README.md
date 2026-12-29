@@ -271,7 +271,30 @@ batch id · `503` configured model unavailable · `500` opaque, with an
 
 ---
 
-## 5. Running it (Windows PowerShell)
+## 5. Running it
+
+### macOS / Linux quick start
+
+```bash
+git clone https://github.com/hellomuba/cspro-secure-rag.git
+cd cspro-secure-rag
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+python -m pytest -q
+# Install/start Ollama, then:
+ollama pull qwen3:0.6b
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Deterministic tests exclude live-provider integration tests by default. The CI workflow runs these tests across Python 3.11–3.13 and publishes coverage artifacts when available. No live-provider or cloud readiness claim is implied by a passing CI run.
+
+### Credential configuration
+
+Development mode accepts obvious local-only demo keys. Set `DEPLOYMENT_MODE=production` for startup validation that rejects duplicate keys, short keys, and known development placeholders. Generate independent random keys (for example, `python -c "import secrets; print(secrets.token_urlsafe(32))"` once per tenant), keep them out of Git, and restrict network access. This validation is not a full production security certification; rate limiting, key rotation, authorization-scoped operational diagnostics, and deployment controls remain required.
+
+### Windows PowerShell
 
 ### 5.1 Install
 
